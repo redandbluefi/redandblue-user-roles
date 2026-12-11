@@ -12,7 +12,7 @@ A Lightweight WordPress plugin that adds a Content Manager role to wp-admin. Res
 - Edit/Add Menus in Layouts
 - Manage comments
 - Manage languages
-- Manage SEO
+- Manage SEO (includes Yoast's `wpseo_edit_advanced_metadata`, the advanced and schema fields)
 
 ## Filters
 

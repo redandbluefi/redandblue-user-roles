@@ -3,7 +3,7 @@
  * Plugin Name: redandblue user roles
  * Plugin URI: https://github.com/redandbluefi/redandblue-user-roles
  * Description: A Lightweight WordPress plugin that adds a Content Manager role to wp-admin.
- * Version: 0.1.2
+ * Version: 0.1.3
  * Author: Red & Blue Oy, Jari Savolainen
  * Author URI: https://www.redandblue.fi
  * Requires at least: 4.4.2
@@ -84,6 +84,13 @@ function redandblue_capabilities(){
       'update_themes' => false,
       'level_10' => true,
       'manage_downloads' => true,
+
+      // SEO (Yoast). Yoast grants this to the Editor role by default. Since
+      // Yoast SEO 29.0 the advanced/schema meta fields are registered for the
+      // REST API and gated on this capability; without it the block editor
+      // fails to save with "not allowed to edit the
+      // _yoast_wpseo_meta-robots-noindex custom field".
+      'wpseo_edit_advanced_metadata' => true,
   ];
   if (!empty($caps_filter)) {
     $caps = array_merge($caps, $caps_filter);
